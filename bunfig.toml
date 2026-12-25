@@ -2,3 +2,7 @@
 exact = true
 minimumReleaseAge = 1209600
 minimumReleaseAgeExcludes = []
+
+[fmt]
+printWidth = 100
+ignorePatterns = ["icons/**"]

@@ -41,6 +41,6 @@ Out of scope:
 
 ## Supply chain
 
-Mirage release packages are prepared for Chrome Web Store distribution. Published zips should come from GitHub Actions artifacts built from a reviewed commit or tag. Dependencies (`oxlint`, `oxfmt`, `playwright`, `simple-git-hooks`, `wrangler`) are dev-only and are not shipped to users.
+Mirage release packages are prepared for Chrome Web Store distribution. Published zips should come from GitHub Actions artifacts built from a reviewed commit or tag. Dependencies (`oxlint`, `playwright`, `simple-git-hooks`, `wrangler`) are dev-only and are not shipped to users.
 
 Dependency installs use Bun's 14-day minimum package age gate and exact package pins. Do not bypass the age gate unless a reviewed PR notes the package, version, reason, and rollback plan.

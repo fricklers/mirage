@@ -8,7 +8,7 @@ Mirage Ad Blocker is a Manifest V3 Chromium ad blocker. Vanilla JS, no build ste
 
 ## Ground rules
 
-- **No dependencies at runtime.** Only dev tooling (`oxlint`, `oxfmt`, `playwright`, `simple-git-hooks`, `wrangler`). Don't add a framework, bundler, or runtime dep.
+- **No dependencies at runtime.** Only dev tooling (`oxlint`, `playwright`, `simple-git-hooks`, `wrangler`). Don't add a framework, bundler, or runtime dep.
 - **No build step.** The folder is the extension. Don't introduce TypeScript, JSX, or anything that needs transpilation.
 - **Vanilla JS, ES modules.** The service worker loads as `"type": "module"` — `import` from `./lib/parser.js` is fine. Content scripts cannot be modules.
 - **All persistent settings in `chrome.storage.local`.** The service worker is ephemeral; don't rely on in-memory state surviving restarts.
@@ -57,7 +57,7 @@ bun install      # install dev deps + activate the pre-push git hook
 bun run test    # unit tests
 bun run test:e2e # browser tests; run `bunx playwright install chromium` once first
 bun run lint     # oxlint
-bun run format   # oxfmt (write)
+bun run format   # bun fmt (write)
 bun run audit    # check dev tooling for known vulnerabilities
 bun run check    # lint + format:check + validate + version:check + lockfile:check + audit + test — same as pre-push; CI also runs test:e2e
 bun run release:bump -- patch # bump manifest/package/changelog deliberately (patch|minor|major)
