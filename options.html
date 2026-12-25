@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirage Ad Blocker Settings</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body data-state="on">
+    <header class="scene">
+      <button class="sun" id="sun" type="button" aria-describedby="status">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <clipPath id="sky"><path d="M-20-20h160v80H-20z" /></clipPath>
+          <g clip-path="url(#sky)">
+            <path class="sun-disc" d="M16 58a44 44 0 0 1 88 0Z" />
+          </g>
+          <rect class="sun-ray" x="21" y="67" width="78" height="7" rx="3.5" />
+          <rect class="sun-ray" x="32" y="81" width="56" height="7" rx="3.5" />
+          <rect class="sun-ray" x="44" y="95" width="32" height="7" rx="3.5" />
+        </svg>
+      </button>
+      <h1 class="status" id="status" aria-live="polite"></h1>
+      <label class="hint" id="hint" for="sun"></label>
+      <div class="problems" id="problems" hidden>
+        <ul id="problem-list"></ul>
+        <div class="problem-actions">
+          <button class="button" id="retry" type="button">Try again</button>
+          <a class="link" id="see-rules" href="#rules-title">See your rules</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="lists-title">
+        <div class="section-head">
+          <h2 id="lists-title">Blocklists</h2>
+          <button class="link" id="update-lists" type="button">Update now</button>
+        </div>
+        <p class="intro">
+          These tell Mirage what to block. The built-in ones update every day by themselves.
+        </p>
+        <ul class="rows" id="lists"></ul>
+        <details>
+          <summary>Add another list</summary>
+          <form id="list-form">
+            <label>Name<input type="text" id="list-name" required maxlength="80" /></label>
+            <label
+              >Address<input
+                type="url"
+                id="list-url"
+                required
+                pattern="https://.*"
+                title="The address must start with https://"
+                placeholder="https://"
+            /></label>
+            <p class="note">
+              Only add lists you trust. Mirage does not check them, and after the first download
+              they update only when you choose Update.
+            </p>
+            <button class="button" type="submit">Add list</button>
+          </form>
+        </details>
+      </section>
+
+      <section aria-labelledby="sites-title">
+        <h2 id="sites-title">Site exceptions</h2>
+        <p class="intro" id="sites-empty">
+          None yet. Pause Mirage on a site from the toolbar button and it will show up here.
+        </p>
+        <ul class="rows" id="sites"></ul>
+        <details>
+          <summary>Where ads are left alone</summary>
+          <p class="note">
+            Blocking can break work tools and ad dashboards, so Mirage does not block ads on these
+            sites. It still declines their cookie banners, and your own rules still apply. Turn a
+            group off to block ads there too.
+          </p>
+          <ul class="rows" id="groups"></ul>
+        </details>
+      </section>
+
+      <section aria-labelledby="rules-title">
+        <h2 id="rules-title">Your rules</h2>
+        <p class="intro">For blocking or allowing one specific address yourself.</p>
+        <ul class="rows" id="rules"></ul>
+        <details id="rule-details">
+          <summary>Add a rule</summary>
+          <form id="rule-form">
+            <label
+              >Action<select id="rule-type">
+                <option value="block">Block</option>
+                <option value="allow">Allow</option>
+                <option value="redirect">Redirect</option>
+              </select></label
+            >
+            <label
+              >Address pattern<input
+                type="text"
+                id="rule-pattern"
+                required
+                spellcheck="false"
+                placeholder="||example.com^"
+            /></label>
+            <label id="rule-target-field" hidden
+              >Send to<input type="url" id="rule-target" placeholder="https://"
+            /></label>
+            <p class="note">
+              <code>||example.com^</code> matches a whole site, including its subdomains.
+            </p>
+            <button class="button" type="submit">Add rule</button>
+          </form>
+        </details>
+      </section>
+
+      <section aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p class="intro">
+          Mirage collects nothing. Your settings stay on this device, and there is no record of the
+          sites you visit or what was blocked.
+        </p>
+        <p class="about-links">
+          <a class="link" id="report" target="_blank" rel="noopener">Report a problem</a>
+          <a class="link" id="source" target="_blank" rel="noopener">Source code</a>
+          <span id="version"></span>
+        </p>
+      </section>
+    </main>
+
+    <p class="toast" id="toast" role="status"></p>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

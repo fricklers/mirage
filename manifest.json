@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Mirage Ad Blocker",
+  "version": "2.1.1",
+  "description": "Open-source MV3 ad blocker with tracker blocking, cookie-banner handling, anti-adblock compatibility, and no telemetry.",
+  "minimum_chrome_version": "123",
+  "homepage_url": "https://github.com/fricklers/mirage",
+  "permissions": ["declarativeNetRequest", "scripting", "alarms", "storage", "unlimitedStorage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "mirage_static",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; style-src 'self'"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mirage Ad Blocker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": {
+    "browser": true,
+    "webextensions": true,
+    "es2024": true
+  },
+  "globals": {
+    "chrome": "readonly"
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn",
+    "restriction": "off",
+    "pedantic": "off",
+    "style": "off",
+    "nursery": "off"
+  },
+  "rules": {
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "no-console": "off",
+    "no-empty": ["warn", { "allowEmptyCatch": true }],
+    "no-unused-expressions": ["error", { "allowShortCircuit": true, "allowTernary": true }],
+    "no-control-regex": "off",
+    "no-await-in-loop": "off",
+    "no-map-spread": "off",
+    "no-array-sort": "off"
+  },
+  "overrides": [
+    {
+      "files": ["background.js", "popup.js", "options.js", "background/**", "content/**", "lib/**"],
+      "rules": { "no-undef": "error" }
+    }
+  ],
+  "ignorePatterns": ["node_modules", "dist", "icons", "*.min.js"]
+}

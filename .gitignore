@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Local worktrees
+.worktrees/
+
+# Build artifacts
+dist/
+*.zip
+*.crx
+*.pem
+*private*.jwk
+
+# Chrome unpacked-extension metadata
+_metadata/
+
+# Filter lists prepared for publishing
+.updates/
+.wrangler/
+
+# Older checkouts may hold a private signing key here
+.mirage-updates/

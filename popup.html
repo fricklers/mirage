@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirage Ad Blocker</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-state="on">
+    <main class="scene">
+      <p class="site" id="site"></p>
+      <button class="sun" id="sun" type="button" aria-describedby="status">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <clipPath id="sky"><path d="M-20-20h160v80H-20z" /></clipPath>
+          <g clip-path="url(#sky)">
+            <path class="sun-disc" d="M16 58a44 44 0 0 1 88 0Z" />
+          </g>
+          <rect class="sun-ray" x="21" y="67" width="78" height="7" rx="3.5" />
+          <rect class="sun-ray" x="32" y="81" width="56" height="7" rx="3.5" />
+          <rect class="sun-ray" x="44" y="95" width="32" height="7" rx="3.5" />
+        </svg>
+      </button>
+      <h1 class="status" id="status" aria-live="polite"></h1>
+      <p class="note group-note" id="group-note" hidden></p>
+      <label class="hint" id="hint" for="sun"></label>
+      <div class="problems" id="problems" hidden>
+        <ul id="problem-list"></ul>
+        <div class="problem-actions">
+          <button class="button" id="retry" type="button">Try again</button>
+          <button class="link" id="see-rules" type="button">See why in Settings</button>
+        </div>
+      </div>
+      <button class="button reload" id="reload" type="button" hidden>Reload page</button>
+    </main>
+
+    <label class="row" id="cookie-row" hidden>
+      <span>
+        Decline cookie banners
+        <small class="note" id="cookie-note" hidden></small>
+      </span>
+      <input class="switch" type="checkbox" role="switch" id="cookie-switch" />
+    </label>
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <footer class="footer">
+      <button class="link" id="everywhere" type="button">Turn off everywhere</button>
+      <button class="link" id="settings" type="button">Settings</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+[id^="google_ads_"],
+[id^="div-gpt-ad"],
+[class*="adngin-"],
+.dfp-ad,
+[data-ad-slot],
+[data-google-query-id],
+ins.adsbygoogle,
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[src*="adnxs.com"],
+[class*="sponsored-content"],
+[id="ad-container"],
+[id^="ad-container-"],
+[id^="ad-container_"],
+.ad-placeholder,
+#ad-placeholder,
+.widget_ad,
+.ad-banner {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

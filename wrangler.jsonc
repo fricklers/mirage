@@ -1,0 +1,6 @@
+{
+  "name": "mirage-updates",
+  "compatibility_date": "2026-04-29",
+  "workers_dev": false,
+  "assets": { "directory": ".updates/public" },
+}

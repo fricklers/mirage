@@ -1,0 +1,168 @@
+.scene {
+  --sun-size: 168px;
+  --horizon: 140px;
+  padding: 56px 24px 0;
+}
+
+.status {
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hint {
+  font-size: 16px;
+}
+
+main {
+  max-width: 608px;
+  margin: 0 auto;
+  padding: 24px 24px 96px;
+}
+
+section {
+  margin-top: 56px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.intro,
+.note {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.intro {
+  margin-top: 4px;
+}
+
+.rows {
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-name {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.row-detail {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.row-detail.is-problem {
+  color: var(--problem);
+}
+
+summary {
+  width: fit-content;
+  margin-top: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+summary::marker {
+  content: "";
+}
+
+summary::before {
+  content: "+";
+  display: inline-block;
+  width: 18px;
+}
+
+details[open] > summary::before {
+  content: "\2212";
+}
+
+form {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 16px 0 0 18px;
+}
+
+form label {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input:not(.switch),
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--sun-off);
+  border-radius: 10px;
+  background: var(--ground);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+details > .note {
+  padding: 12px 0 0 18px;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  max-width: calc(100vw - 48px);
+  padding: 11px 20px;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

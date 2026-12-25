@@ -1,0 +1,60 @@
+{
+  "name": "mirage",
+  "version": "2.1.1",
+  "private": true,
+  "description": "Open-source MV3 ad blocker with tracker blocking, cookie-banner handling, anti-adblock compatibility, and no telemetry.",
+  "keywords": [
+    "adblock",
+    "browser-extension",
+    "chrome-extension",
+    "manifest-v3",
+    "privacy"
+  ],
+  "homepage": "https://github.com/fricklers/mirage#readme",
+  "bugs": {
+    "url": "https://github.com/fricklers/mirage/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fricklers/mirage.git"
+  },
+  "scripts": {
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "bun test ./tests",
+    "test:watch": "bun test --watch ./tests",
+    "test:coverage": "bun test --coverage ./tests",
+    "test:e2e": "bun test ./e2e --parallel=4 --path-ignore-patterns=e2e/cpu.test.js && bun test ./e2e/cpu.test.js",
+    "audit": "bun audit",
+    "release:bump": "bun run scripts/bump-version.mjs",
+    "release:check": "bun run scripts/check-release.mjs",
+    "release:publish": "bun run scripts/publish-release.mjs",
+    "check": "bun run lint && bun run format:check && bun run validate && bun run version:check && bun run audit && bun run test",
+    "version:check": "bun run scripts/check-version.mjs",
+    "validate": "bun run scripts/validate.mjs",
+    "consent:css": "bun run scripts/consent-css.mjs",
+    "lists:prepare": "bun run scripts/publish-lists.mjs prepare",
+    "lists:check": "LISTS_DIR=.updates/public bun test ./e2e/published-lists.test.js",
+    "lists:deploy": "bun --bun wrangler deploy",
+    "lists:verify": "bun run scripts/publish-lists.mjs verify",
+    "zip": "bun run scripts/zip.mjs",
+    "prepare": "simple-git-hooks"
+  },
+  "devDependencies": {
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "playwright": "1.65.2",
+    "simple-git-hooks": "2.14.0",
+    "wrangler": "4.172.0"
+  },
+  "simple-git-hooks": {
+    "pre-push": "bun run check"
+  },
+  "packageManager": "bun@1.5.0",
+  "trustedDependencies": [
+    "simple-git-hooks"
+  ]
+}

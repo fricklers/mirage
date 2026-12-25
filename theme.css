@@ -1,0 +1,254 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: block;
+}
+
+:root {
+  color-scheme: light dark;
+  --sky: light-dark(#cbe4f1, #142f47);
+  --ground: light-dark(#ffffff, #0d2031);
+  --ink: light-dark(#12304a, #e6f1f8);
+  --muted: light-dark(#547086, #9ab2c4);
+  --line: light-dark(#dfe9f0, #213c53);
+  --sun: light-dark(#ffb320, #f7dd94);
+  --sun-off: light-dark(#b7c7d3, #4d6679);
+  --sky-off: light-dark(#e6ecf0, #1a2935);
+  --problem: light-dark(#a8371f, #ffab94);
+  --ease: cubic-bezier(0.25, 1, 0.4, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    400 15px/1.45 "Figtree",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.scene {
+  background: linear-gradient(var(--sky), var(--sky)) top / 100% var(--horizon) no-repeat;
+  text-align: center;
+}
+
+body[data-state="off"] .scene {
+  background-image: linear-gradient(var(--sky-off), var(--sky-off));
+}
+
+.sun {
+  display: block;
+  width: var(--sun-size);
+  height: var(--sun-size);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease);
+}
+
+.sun:active {
+  transform: scale(0.96);
+}
+
+.sun:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.sun svg {
+  display: block;
+  overflow: visible;
+  fill: var(--sun);
+  stroke: var(--sun);
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+
+.sun-disc {
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transition: transform 0.6s var(--ease);
+}
+
+.sun-ray {
+  stroke: none;
+  transition:
+    x 0.5s var(--ease),
+    width 0.5s var(--ease),
+    opacity 0.3s;
+}
+
+[data-state="off"] .sun svg {
+  fill: var(--sun-off);
+  stroke: var(--sun-off);
+}
+
+[data-state="off"] .sun-disc {
+  transform: translateY(18px);
+}
+
+[data-state="off"] .sun .sun-ray {
+  opacity: 0.55;
+}
+
+[data-state="off"] .sun-ray:nth-of-type(1) {
+  x: 33px;
+  width: 54px;
+}
+
+[data-state="off"] .sun-ray:nth-of-type(2) {
+  x: 41px;
+  width: 38px;
+}
+
+[data-state="off"] .sun-ray:nth-of-type(3) {
+  x: 50px;
+  width: 20px;
+}
+
+.hint {
+  display: block;
+  width: fit-content;
+  margin: 6px auto 0;
+  color: var(--muted);
+}
+
+label.hint {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--sun-off);
+  text-underline-offset: 4px;
+}
+
+.sun:disabled ~ .hint {
+  cursor: default;
+  text-decoration: none;
+}
+
+.problems {
+  max-width: 44ch;
+  margin: 14px auto 0;
+  color: var(--problem);
+}
+
+.problems ul {
+  margin-bottom: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.problems li + li {
+  margin-top: 6px;
+}
+
+.problem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+}
+
+.switch {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--sun-off);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.switch::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 3px;
+  border-radius: 50%;
+  background: var(--ground);
+  transition: transform 0.25s var(--ease);
+}
+
+.switch:checked {
+  background: var(--ink);
+}
+
+.switch:checked::before {
+  transform: translateX(16px);
+}
+
+.switch[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+  text-decoration: none;
+}
+
+.button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition: none !important;
+  }
+}

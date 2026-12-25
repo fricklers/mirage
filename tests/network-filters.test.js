@@ -1,0 +1,167 @@
+import { describe, expect, test } from "bun:test";
+
+import {
+  DOMAINS_PER_FILTER_RULE,
+  FIRST_FILTER_RULE_ID,
+  MAX_FILTER_RULES,
+} from "../lib/dnr-limits.js";
+import { buildManagedFilterRules } from "../lib/filter-rules.js";
+import {
+  NETWORK_RULE_PRIORITY,
+  compileNetworkFilter,
+  parseNetworkFilters,
+} from "../lib/network-filters.js";
+import { assessFilterListUpdate, parseAbpList } from "../lib/parser.js";
+
+describe("compileNetworkFilter", () => {
+  test("preserves path, type, party, and site scope", () => {
+    const rule = compileNetworkFilter(
+      "||cdn.example.com/ads/$script,image,third-party,domain=news.com|~sports.news.com",
+    );
+    expect(rule).toEqual({
+      priority: NETWORK_RULE_PRIORITY.block,
+      action: { type: "block" },
+      condition: {
+        urlFilter: "||cdn.example.com/ads/",
+        resourceTypes: ["script", "image"],
+        domainType: "thirdParty",
+        initiatorDomains: ["news.com"],
+        excludedInitiatorDomains: ["sports.news.com"],
+      },
+    });
+  });
+
+  test("turns exceptions into allow rules that outrank blocks", () => {
+    const rule = compileNetworkFilter("@@||tracker.example^$script,domain=shop.com");
+    expect(rule.action.type).toBe("allow");
+    expect(rule.priority).toBeGreaterThan(NETWORK_RULE_PRIORITY.block);
+    expect(rule.condition.initiatorDomains).toEqual(["shop.com"]);
+  });
+
+  test("negated types never widen to main-frame navigation", () => {
+    const { resourceTypes } = compileNetworkFilter("/banner-ads/*$~script").condition;
+    expect(resourceTypes).not.toContain("script");
+    expect(resourceTypes).not.toContain("main_frame");
+    expect(resourceTypes).toContain("image");
+  });
+
+  test("keeps the supported types of a mixed popup rule", () => {
+    const rule = compileNetworkFilter("||ads.example.com/go$popup,script");
+    expect(rule.condition.resourceTypes).toEqual(["script"]);
+  });
+
+  test.each([
+    "/ads[0-9]+/",
+    "||ads.example.com^$popup",
+    "||ads.example.com^$document",
+    "||ads.example.com/a.js$redirect=noopjs",
+    "||ads.example.com/a.js$unknown-option",
+    "||ads.example.com/a.js$domain=google.*",
+    "example.com##.ad",
+    "example.com#%#//scriptlet('x')",
+    "||*/ads.js",
+    "||exämple.com/ads.js",
+    "/a",
+    "*$script",
+    "||github.com^$image",
+    "||co.uk^$script",
+    "|https://github.com/$script",
+    "://github.com^$script",
+    "github.com$script",
+    "||git*.com^$script",
+    "|https://$third-party",
+    "http",
+    "! comment",
+    "",
+  ])("rejects %p", (filter) => {
+    expect(compileNetworkFilter(filter)).toBeNull();
+  });
+});
+
+test("a scoped rule may name a critical domain when it covers only part of it", () => {
+  for (const filter of [
+    "||google.com/pagead/",
+    "||github.com^$image,domain=shop.com",
+    "@@||github.com^$image",
+  ]) {
+    expect(compileNetworkFilter(filter)).not.toBeNull();
+  }
+});
+
+describe("filters that are not a plain whole-domain block", () => {
+  test.each([
+    ["||ads.example.com^$important", { urlFilter: "||ads.example.com^" }, "importantBlock"],
+    ["|https://ads.example.com/", { urlFilter: "|https://ads.example.com/" }, "block"],
+    [
+      "|http://ads.example.com^$third-party",
+      { urlFilter: "|http://ads.example.com^", domainType: "thirdParty" },
+      "block",
+    ],
+  ])("%s keeps its scope and priority", (filter, condition, priority) => {
+    const { blocked } = parseAbpList(filter);
+    const [rule] = buildManagedFilterRules([
+      { blocked, network: parseNetworkFilters(filter) },
+    ]).networkRules;
+    expect(blocked).toEqual([]);
+    expect(rule.priority).toBe(NETWORK_RULE_PRIORITY[priority]);
+    expect(rule.condition).toMatchObject(condition);
+  });
+});
+
+describe("parseNetworkFilters", () => {
+  test("splits a list with parseAbpList without losing or duplicating rules", () => {
+    const text = [
+      "||plain.example.com^",
+      "||party.example.com^$third-party",
+      "||path.example.com/ads.js",
+      "||path.example.com/ads.js",
+      "@@||plain.example.com^",
+    ].join("\n");
+    expect(parseAbpList(text).blocked).toEqual(["plain.example.com", "party.example.com"]);
+    expect(parseNetworkFilters(text)).toEqual([
+      "||path.example.com/ads.js",
+      "@@||plain.example.com^",
+    ]);
+  });
+});
+
+describe("buildManagedFilterRules", () => {
+  test("packs domains and assigns unique ids", () => {
+    const blocked = Array.from({ length: 2500 }, (_, idx) => `d${idx}.example.com`);
+    const built = buildManagedFilterRules([
+      { blocked, exceptions: [], network: ["||a.example.com/x.js", "@@||b.example.com/y.js"] },
+      { blocked, exceptions: [], network: ["||a.example.com/x.js"] },
+    ]);
+    expect(built.domainRules).toHaveLength(Math.ceil(2500 / DOMAINS_PER_FILTER_RULE));
+    expect(built.domainRules.flatMap((rule) => rule.condition.requestDomains)).toEqual(blocked);
+    expect(built.networkRules).toHaveLength(2);
+    const ids = [...built.domainRules, ...built.networkRules].map((rule) => rule.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(Math.min(...ids)).toBe(FIRST_FILTER_RULE_ID);
+  });
+
+  test("drops blocks before exceptions when the budget runs out", () => {
+    const network = Array.from({ length: 5 }, (_, idx) => `||x.example.com/${idx}.js`);
+    const built = buildManagedFilterRules(
+      [{ blocked: ["ads.example.com"], network: [...network, "@@||ok.example.com/a.js"] }],
+      3,
+    );
+    expect(built.networkRules.map((rule) => rule.action.type)).toEqual(["allow", "block"]);
+    expect(built.droppedNetworkRules).toBe(4);
+  });
+
+  test("never exceeds the managed rule budget", () => {
+    const network = Array.from({ length: 40000 }, (_, idx) => `||x.example.com/${idx}.js`);
+    const built = buildManagedFilterRules([{ blocked: ["ads.example.com"], network }]);
+    expect(built.domainRules.length + built.networkRules.length).toBe(MAX_FILTER_RULES);
+  });
+});
+
+test("update assessment holds a collapse in scoped rules", () => {
+  const blocked = Array.from({ length: 30 }, (_, idx) => `d${idx}.example.com`);
+  const result = assessFilterListUpdate(blocked, blocked, {
+    previousNetworkCount: 1000,
+    nextNetworkCount: 10,
+  });
+  expect(result.reasons).toEqual(["large-network-shrink"]);
+});

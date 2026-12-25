@@ -1,0 +1,99 @@
+[Adblock Plus 1.1]
+! Version: 202612230931
+! Title: EasyPrivacy
+! Last modified: 23 Dec 2026 09:31 UTC
+! Expires: 4 days (update frequency)
+! Commit: 34662519069b91bc311ec94263227563329a3386
+! *** easylist:template_header.txt ***
+!
+! Please report any unblocked adverts or problems
+! in the forums (https://forums.lanik.us/)
+! or via e-mail (easylist@protonmail.com).
+!
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+! GitHub issues: https://github.com/easylist/easylist/issues
+! GitHub pull requests: https://github.com/easylist/easylist/pulls
+!
+! -----------------General tracking systems-----------------!
+! *** easylist:easyprivacy/easyprivacy_general.txt ***
+|http://a.pr-cy.ru^$third-party
+|https://a.pr-cy.ru^$third-party
+|http://x.o2.pl^
+|http://r.i.ua^
+|https://r.i.ua^
+||1.1.1.1/dns-query$xmlhttprequest,domain=allmodern.com|birchlane.com|catbirdnyc.com|gametime.co|jossandmain.com|ladym.com|libertylondon.com|mediamarkt.de|nobullproject.com|paynow.pmnts.io|perigold.com|theathletesfoot.co.nz|theathletesfoot.com.au|wayfair.*
+@@||cbsi.map.fastly.net^
+||sstats.bitdefender.com^$important,redirect=noop.txt,xmlhttprequest
+||00px.net^
+||halocolor.com^
+||woodstockcustom.com^
+||stats.how.wtf^
+||n367tqpdxce0.quine.sh^
+||pl.venusafe.com^
+||bismetrics.experian.com^
+||metrics.global.mandg.com^
+||sanalytics.rbs.nl^
+||smetrics.kelownatoyota.com^
+||somni.carecreditprovidercenter.com^
+||www.notice.assurancewireless.com^
+||a43547.actonservice.com^
+||info.key2.ca^
+||marketing.visitkingston.ca^
+||tr.info.annoncesbateau.com^
+||gxyaxf.pixartprinting.be^
+||tagmwu.thalia.at^
+||connect.northoaks.org^
+||info.academynet.com^
+||track.info.mcknights.com^
+||jxy6.evobanco.es^
+||ablink.enjoy.wonder.com^
+||go-dev.callersmart.com^
+||r.onmyway.com^
+||0emm.com^$third-party
+||fabricww.com^$third-party
+||onaudience.com^$third-party
+||upscore.com^$third-party
+||webcompteur.com^$third-party
+||google.*/url?$ping
+||backend.alia-cloudflare.com/user/events
+||dashboard.nowdialogue.com/api/events/
+||helpshift.com/events/
+||mssdk.tiktokw.us/web/report?
+||rfksrv.com/rfkj/$image
+||trustarc.com/cap?
+||hotelstatic.com/collect
+||ar-cdn.net/api/v1/events/view
+||acronymfinder.com/~/tr.ashx
+||chase.com/apps/services/clientBeacon.html
+||forgood.co.za/api/tracking/
+||lftce.clearstem.com/load
+||pornbox.com/event/
+||streamtape.net/stat/
+||web.snapchat.com/web-analytics-v2/web/events
+||kiva.org/r3pNVz1F/init.js
+||cdn.lesnumeriques.com/assets/*/js/offer-tracking-
+||pcmweb.nl/track/
+||ultra-soccer.jp/js/analytics.js
+@@||bam.nr-data.net^$xmlhttprequest,domain=abema.tv
+@@||blackbaud.net/proxy/api/track/
+@@||criteo.com/delivery/$domain=canadiantire.ca
+@@||hotstarext.com/web-messages/core/error/v52.json$xmlhttprequest,domain=hotstar.com
+@@||next.co.uk/static-content/gtm-sdk/gtm.js$~third-party
+@@||secure.logmein.com/scripts/Tracking/$script,domain=logme.in|logmein.com
+@@||trackjs.com/agent/$script,domain=delta.com
+@@||bugsnag.com^$~third-party,domain=app.bugsnag.com
+@@||showheroes.com/pubtag.js$domain=rollingstone.de
+@@||tag.aticdn.net/piano-analytics.js$script,domain=boerzoektvrouw.kro-ncrv.nl
+@@||friday.kodansha.co.jp/scripts/taboola.js$script,~third-party
+@@||auth2.picpay.com^*/event-tracking.js$script,~third-party
+/.bootscripts/analytics.min.js
+/api/v1/firehose?_
+/collect?tid=
+/flying-analytics/*
+/InsightTrk/guuidSkeleton.do?
+/monsido.js
+/prod/ping?
+/snowplow_$script
+/tracker/base_wp/*
+/wp-coin-hive-util.js

@@ -1,0 +1,99 @@
+[Adblock Plus 2.0]
+! Version: 202612230937
+! Title: EasyList
+! Last modified: 23 Dec 2026 09:37 UTC
+! Expires: 4 days (update frequency)
+! Commit: 6b99442e02b5b23059769ca3c9318943b4e13c95
+! *** easylist:template_header.txt ***
+!
+! Please report any unblocked adverts or problems
+! in the forums (https://forums.lanik.us/)
+! or via e-mail (easylist@protonmail.com).
+!
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+! GitHub issues: https://github.com/easylist/easylist/issues
+! GitHub pull requests: https://github.com/easylist/easylist/pulls
+!
+! -----------------------General advert blocking filters-----------------------!
+! *** easylist:easylist/easylist_general_block.txt ***
+@@://10.0.0.$generichide
+@@://localhost/$generichide
+@@||taboolanews.com/feed/summary?publisherId=Taboola_samsung-carnival-us&key=Taboola&viewID=$generichide
+@@||taboolanews.com/summary-page/*_samsung-carnival-$generichide
+@@||bing.com/search?$generichide
+@@||duckduckgo.com/?q=$generichide
+@@||www.google.*/search?$generichide
+@@||yandex.com/search/?$generichide
+aads.com,ad-maven.com,adcash.com,admitad.com,adskeeper.com,adspyglass.com,adsupply.com,chpadblock.com,exoclick.com,hilltopads.com,juicyads.com,monetag.com,popads.net,propellerads.com,purpleads.io,trafficshop.com,yavli.com##HTML
+complex.com##.\[\@media\(min-width\:520px\)\]\:px-\[20px\]
+temp-mail.io##.fixed.bottom-0.\[\@media\(max-width\:1350px\)\]\:hidden
+www.google.*##body#yDmH0d [data-is-promoted="true"]
+||000491b06a.com^
+||allowseshehasn.com^
+||bncloudfl.com^
+||consistedbullyingdemeanour.com^
+||dseisg.com^
+||few-politics.com^
+||gubluhlqzeod.com^
+||inscriptionduchessbooks.com^
+||kprgjupuyvwqb.site^
+||mgepuwuwm.com^
+||obliquecensortend.com^
+||plinswjabkgql.com^
+||redustsinters.com^
+||skeciktuwgote.online^
+||tkluoqe.com^
+||vcwvxvwpdliks.online^
+||xcvunchflllgp.online^
+||zxktxltwfpt.com^
+||cacheserve.*/promodisplay/
+||omguk.com/i/
+||fleshlight.com/images/banners/
+||cdnpk.net/sponsor/$domain=freepik.com
+||jordantimes.com/accu/
+||smn-news.com/images/banners/
+||bootyheroes.com//static/assets/img/banners/
+||monsnode.com/ad_star_
+@@||youtube.com/get_video_info?$xmlhttprequest,domain=music.youtube.com|tv.youtube.com
+@@||autotrader.co.uk^*/advert$~third-party
+@@||g.doubleclick.net/pagead/ads$subdocument,domain=sudokugame.org
+@@||optimatic.com/shell.js$domain=pch.com
+@@||unpkg.com^$script,domain=vidsrc.stream
+@@||adnz.co/header.js?adTagId=$domain=finanzen.ch
+@@||netmile.co.jp/ad/images/$image
+@@||redditinc.com/assets/images/site/*_300x250.$image,~third-party
+@@||jetzt.de^$generichide
+@@||chatgpt.com^$generichide
+@@||myaccount.google.com^$generichide
+@@||wikidata.org^$generichide
+###AC_ad
+###ads_central
+###headerTopAd
+###widget_ad
+##.ad-static
+##.adhide
+##.advert_mpu
+##.dfp_txt
+##.mmads
+##.text_ad_website
+advfn.com###APS_300_X_600
+premierguitar.com###pg_leaderboard
+base64decode.org,base64encode.org,beautifyjson.org,minifyjson.org,prettifycss.com,prettifyjs.net,uglifycss.com,uglifyjs.net,urlencoder.org##.ad_right_box
+realsport101.com##.connatixPS
+dermstore.com,lookfantastic.com##.integration-sponsored-ads-pdp-container
+gameslol.net##.pubGside
+vice.com##.vice-ad__container
+sportscardforum.com##a[href^="https://www.sportscardforum.com/rbs_banner.php?"]
+5dariyanews.com##h2:has(a[href*="sponsored-ads"])
+barscaffolding.co.uk,dcraddock.uk,pornstory.net##.boxzilla-overlay
+dez.ro#@##ad-carousel
+gqjapan.jp#@#.ad-stickyhero
+cutepdf-editor.com#@#.adtable
+audioholics.com,classy-online.jp#@#.side-ad
+upfivedown.com##.entry > hr.wp-block-separator + .has-text-align-center
+bitcoinsensus.com#?#.e-con-inner:has-text(Our Favourite Trading Platforms)
+engadget.com#?#.justify-center:has-text(Advertisement)
+loblaws.ca#?#[data-testid="product-grid"]>div:has-text(Sponsored)
+salon.com#?#.title:has-text(Advertisement)
+tossinggames.com#?#tbody:has-text(Please visit our below advertisers)

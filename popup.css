@@ -1,0 +1,68 @@
+body {
+  width: 320px;
+}
+
+.scene {
+  --sun-size: 144px;
+  --horizon: 149px;
+  padding: 20px 24px 22px;
+}
+
+.site {
+  height: 24px;
+  margin-bottom: 33px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.reload {
+  margin-top: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.group-note {
+  margin: 6px 0;
+}
+
+.note {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error {
+  padding: 0 24px 14px;
+  color: var(--problem);
+}
+
+.footer {
+  display: flex;
+  margin: 0 24px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+#settings {
+  margin-left: auto;
+}
