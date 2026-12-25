@@ -33,3 +33,23 @@ perf = "warn"
 [[lint.overrides]]
 files = ["background.js", "popup.js", "options.js", "background/**", "content/**", "lib/**"]
 rules = { "no-undef" = "error" }
+
+[lint.overrides.globals]
+__dirname = "off"
+__filename = "off"
+Buffer = "off"
+BuildError = "off"
+BuildMessage = "off"
+Bun = "off"
+clearImmediate = "off"
+exports = "off"
+global = "off"
+HTMLRewriter = "off"
+importScripts = "off"
+module = "off"
+process = "off"
+require = "off"
+ResolveError = "off"
+ResolveMessage = "off"
+setImmediate = "off"
+ShadowRealm = "off"
