@@ -275,7 +275,7 @@ Edit `cosmetic.css`:
 
 ## Contributing
 
-PRs welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for coding style, commit conventions, and a checklist for submissions.
+Bug reports, site reports, and feature ideas are welcome: [open an issue](https://github.com/fricklers/mirage/issues/new/choose). Only collaborators can open pull requests for now. [CONTRIBUTING.md](CONTRIBUTING.md) explains how the code works and how to change it.
 
 For security reports, see [SECURITY.md](SECURITY.md).
 

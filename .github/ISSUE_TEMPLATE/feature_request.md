@@ -18,6 +18,5 @@ labels: enhancement
 
 ## Scope
 
-- [ ] I'd be willing to submit a PR for this
 - [ ] I can help test it on specific sites
 - [ ] I'm just reporting the idea
