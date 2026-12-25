@@ -28,11 +28,16 @@ Mirage Ad Blocker is a Manifest V3 browser extension that blocks ads and tracker
 
 Mirage requires Chrome 123 or another Chromium browser of the same version or newer.
 
-1. Clone or download this repository.
+1. Download `mirage-<version>.zip` from the [latest release](https://github.com/fricklers/mirage/releases/latest) and unzip it into a folder you will keep. Chrome runs Mirage from there.
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`, etc.).
 3. Turn on **Developer mode** (top-right toggle).
-4. Choose **Load unpacked** and select this folder.
+4. Choose **Load unpacked** and select that folder.
 5. The Mirage Ad Blocker icon appears in your toolbar and starts applying its rules.
+
+Mirage does not update itself when installed this way; only its blocklists do. To update, replace the files in the same
+folder with those of a newer release and choose the reload icon on the Mirage card. Your settings stay.
+
+To run the source instead, clone this repository and select its folder in step 4.
 
 Firefox is not currently a supported target. Mirage relies on Chromium MV3 APIs and dynamically registered MAIN-world scripts; Firefox support needs a dedicated compatibility pass and Mozilla signing.
 
