@@ -20,8 +20,8 @@
     "url": "https://github.com/fricklers/mirage.git"
   },
   "scripts": {
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
     "test": "bun test ./tests",
@@ -45,7 +45,6 @@
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
-    "oxlint": "1.97.0",
     "playwright": "1.66.0",
     "simple-git-hooks": "2.14.0",
     "wrangler": "4.173.1"

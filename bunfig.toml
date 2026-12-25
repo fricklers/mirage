@@ -6,3 +6,30 @@ minimumReleaseAgeExcludes = []
 [fmt]
 printWidth = 100
 ignorePatterns = ["icons/**"]
+
+[lint]
+ignorePatterns = ["icons/**"]
+
+[lint.globals]
+chrome = "readonly"
+
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+perf = "warn"
+
+[lint.rules]
+"no-undef" = "off"
+"no-unused-vars" = ["warn", { argsIgnorePattern = "^_", varsIgnorePattern = "^_" }]
+"no-empty" = ["warn", { allowEmptyCatch = true }]
+"no-unused-expressions" = ["error", { allowShortCircuit = true, allowTernary = true }]
+"no-control-regex" = "off"
+"no-await-in-loop" = "off"
+"import/namespace" = ["error", { allowComputed = true }]
+"import/no-absolute-path" = "off"
+"oxc/no-map-spread" = "off"
+"unicorn/no-array-sort" = "off"
+
+[[lint.overrides]]
+files = ["background.js", "popup.js", "options.js", "background/**", "content/**", "lib/**"]
+rules = { "no-undef" = "error" }

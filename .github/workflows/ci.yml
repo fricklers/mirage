@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: bun ci --ignore-scripts
 
-      - name: Lint (oxlint)
+      - name: Lint (bun lint)
         run: bun run lint
 
       - name: Format check (bun fmt)
