@@ -46,9 +46,9 @@
   "devDependencies": {
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "simple-git-hooks": "2.14.0",
-    "wrangler": "4.172.0"
+    "wrangler": "4.173.1"
   },
   "simple-git-hooks": {
     "pre-push": "bun run check"
