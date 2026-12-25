@@ -1,6 +1,8 @@
 # Contributing to Mirage Ad Blocker
 
-Thanks for taking the time. This file covers setup, how to structure a change, and what reviewers look for.
+Thanks for taking the time. The best way to help is to [open an issue](https://github.com/fricklers/mirage/issues/new/choose): a bug, a site that breaks, or a feature idea. Only collaborators can open pull requests for now.
+
+This file covers setup, how the code works, and how to structure a change.
 
 ## Setup
 
@@ -12,26 +14,27 @@ There is no build step. Load the repo folder as an unpacked extension in Chrome 
 
 ## Commands you'll run often
 
-| Command                 | What it does                                                  |
-| ----------------------- | ------------------------------------------------------------- |
-| `bun run lint`          | oxlint over the source                                        |
-| `bun run lint:fix`      | oxlint auto-fix pass                                          |
-| `bun run format`        | oxfmt (write)                                                 |
-| `bun run format:check`  | oxfmt (check only) — what CI runs                             |
-| `bun run validate`      | check manifest.json, rules.json, and the consent selectors    |
-| `bun run consent:css`   | rewrite `cookie-banners.css` from the consent selector list   |
-| `bun run version:check` | fail if shipped files changed without a higher version        |
-| `bun run audit`         | check dev tooling for known vulnerabilities                   |
-| `bun run test`          | run the unit test suite                                       |
-| `bun run test:e2e`      | run the extension in Chromium against local fixtures          |
-| `bun run test:watch`    | tests in watch mode                                           |
-| `bun run test:coverage` | tests with coverage output                                    |
-| `bun run check`         | lint + format:check + validate + version:check + audit + test |
-| `bun run release:bump`  | bump release metadata (`patch`, `minor`, or `major`)          |
-| `bun run release:check` | fail unless this commit is on `main` and its versions agree   |
-| `bun run lists:prepare` | download and safety-check the built-in lists                  |
-| `bun run lists:check`   | check that Chromium accepts the prepared lists                |
-| `bun run zip`           | build `dist/mirage-<version>.zip`                             |
+| Command                  | What it does                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| `bun run lint`           | oxlint over the source                                                         |
+| `bun run lint:fix`       | oxlint auto-fix pass                                                           |
+| `bun run format`         | oxfmt (write)                                                                  |
+| `bun run format:check`   | oxfmt (check only) — what CI runs                                              |
+| `bun run validate`       | check manifest.json, rules.json, and the consent selectors                     |
+| `bun run consent:css`    | rewrite `cookie-banners.css` from the consent selector list                    |
+| `bun run version:check`  | fail if shipped files changed without a higher version                         |
+| `bun run lockfile:check` | fail if an older Bun damaged `bun.lock`, as Dependabot does                    |
+| `bun run audit`          | check dev tooling for known vulnerabilities                                    |
+| `bun run test`           | run the unit test suite                                                        |
+| `bun run test:e2e`       | run the extension in Chromium against local fixtures                           |
+| `bun run test:watch`     | tests in watch mode                                                            |
+| `bun run test:coverage`  | tests with coverage output                                                     |
+| `bun run check`          | lint + format:check + validate + version:check + lockfile:check + audit + test |
+| `bun run release:bump`   | bump release metadata (`patch`, `minor`, or `major`)                           |
+| `bun run release:check`  | fail unless this commit is on `main` and its versions agree                    |
+| `bun run lists:prepare`  | download and safety-check the built-in lists                                   |
+| `bun run lists:check`    | check that Chromium accepts the prepared lists                                 |
+| `bun run zip`            | build `dist/mirage-<version>.zip`                                              |
 
 `bun install` registers a `pre-push` git hook that runs `bun run check` — CI runs the same checks plus the browser tests. In an emergency you can bypass it with `SKIP_SIMPLE_GIT_HOOKS=1 git push`, but please don't make a habit of it.
 
@@ -260,6 +263,8 @@ Built-in lists are defined in `lib/managed-lists.js` and served unmodified; see
 - Reference an issue (`Fixes #123`) when relevant.
 
 ## Pull requests
+
+Only collaborators can open them for now.
 
 - Fill out the PR template.
 - Keep PRs focused. If you find related cleanup while working, either include a very small amount inline or split it.

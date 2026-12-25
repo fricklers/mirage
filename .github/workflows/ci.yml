@@ -45,6 +45,9 @@ jobs:
       - name: Require a version bump for extension changes
         run: bun run version:check
 
+      - name: Refuse a lockfile written by an older Bun
+        run: bun run lockfile:check
+
       - name: Test
         run: bun run test
 
