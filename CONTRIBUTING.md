@@ -16,10 +16,10 @@ There is no build step. Load the repo folder as an unpacked extension in Chrome 
 
 | Command                  | What it does                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------ |
-| `bun run lint`           | oxlint over the source                                                         |
-| `bun run lint:fix`       | oxlint auto-fix pass                                                           |
-| `bun run format`         | oxfmt (write)                                                                  |
-| `bun run format:check`   | oxfmt (check only) — what CI runs                                              |
+| `bun run lint`           | bun lint over the source                                                       |
+| `bun run lint:fix`       | bun lint auto-fix pass                                                         |
+| `bun run format`         | bun fmt (write)                                                                |
+| `bun run format:check`   | bun fmt (check only), what CI runs                                             |
 | `bun run validate`       | check manifest.json, rules.json, and the consent selectors                     |
 | `bun run consent:css`    | rewrite `cookie-banners.css` from the consent selector list                    |
 | `bun run version:check`  | fail if shipped files changed without a higher version                         |

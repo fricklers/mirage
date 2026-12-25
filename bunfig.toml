@@ -2,3 +2,54 @@
 exact = true
 minimumReleaseAge = 1209600
 minimumReleaseAgeExcludes = []
+
+[fmt]
+printWidth = 100
+ignorePatterns = ["icons/**"]
+
+[lint]
+ignorePatterns = ["icons/**"]
+
+[lint.globals]
+chrome = "readonly"
+
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+perf = "warn"
+
+[lint.rules]
+"no-undef" = "off"
+"no-unused-vars" = ["warn", { argsIgnorePattern = "^_", varsIgnorePattern = "^_" }]
+"no-empty" = ["warn", { allowEmptyCatch = true }]
+"no-unused-expressions" = ["error", { allowShortCircuit = true, allowTernary = true }]
+"no-control-regex" = "off"
+"no-await-in-loop" = "off"
+"import/namespace" = ["error", { allowComputed = true }]
+"import/no-absolute-path" = "off"
+"oxc/no-map-spread" = "off"
+"unicorn/no-array-sort" = "off"
+
+[[lint.overrides]]
+files = ["background.js", "popup.js", "options.js", "background/**", "content/**", "lib/**"]
+rules = { "no-undef" = "error" }
+
+[lint.overrides.globals]
+__dirname = "off"
+__filename = "off"
+Buffer = "off"
+BuildError = "off"
+BuildMessage = "off"
+Bun = "off"
+clearImmediate = "off"
+exports = "off"
+global = "off"
+HTMLRewriter = "off"
+importScripts = "off"
+module = "off"
+process = "off"
+require = "off"
+ResolveError = "off"
+ResolveMessage = "off"
+setImmediate = "off"
+ShadowRealm = "off"
