@@ -9,6 +9,7 @@ import { buildManagedFilterRules } from "../lib/filter-rules.js";
 import {
   NETWORK_RULE_PRIORITY,
   compileNetworkFilter,
+  isBroadException,
   parseNetworkFilters,
 } from "../lib/network-filters.js";
 import { assessFilterListUpdate, parseAbpList } from "../lib/parser.js";
@@ -105,6 +106,39 @@ describe("filters that are not a plain whole-domain block", () => {
     expect(blocked).toEqual([]);
     expect(rule.priority).toBe(NETWORK_RULE_PRIORITY[priority]);
     expect(rule.condition).toMatchObject(condition);
+  });
+});
+
+describe("isBroadException", () => {
+  test.each([
+    "@@||ads.example^",
+    "@@||ads.example^$third-party",
+    "@@||ads.example^$script",
+    "@@||ads.example",
+    "@@||ads.example/*",
+    "@@||ads.example^*/a",
+    "@@||ads.*/banner/",
+    "@@||info^$script",
+    "@@||co.uk/banner/",
+    "@@|https://ads.example/banner/",
+    "@@://ads",
+    "@@/banner/ads.js",
+    "@@||ads.example^$domain=~shop.example",
+    "@@||ads.example^$domain=shop.example|co.uk",
+  ])("%s is broad", (line) => {
+    expect(isBroadException(line)).toBe(true);
+  });
+
+  test.each([
+    "||ads.example^$script",
+    "@@||ads.example/player.js",
+    "@@||ads.example^$~third-party",
+    "@@||ads.*/events/$~third-party",
+    "@@||ads.example^$domain=shop.example",
+    "@@||shop.example^$generichide",
+    "! @@||ads.example^",
+  ])("%s is not", (line) => {
+    expect(isBroadException(line)).toBe(false);
   });
 });
 

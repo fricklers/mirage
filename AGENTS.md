@@ -48,7 +48,7 @@ Mirage Ad Blocker is a Manifest V3 Chromium ad blocker. Vanilla JS, no build ste
 - `lib/list-updates.js`: list parsing and the update safety check, shared by the extension and the publish job so they cannot drift.
 - `tests/` — `bun:test` unit tests for `lib/`.
 - `e2e/`: browser tests that load the extension in Chromium against local fixture sites and a local list server. The harness refuses every other address; keep it that way. Files run in parallel. In a `describe.concurrent`, a test that changes settings must be `test.serial`. Tests that measure CPU time go in `e2e/cpu.test.js`, which runs alone.
-- `scripts/`: `validate.mjs` (manifest + rules parser) and `zip.mjs` (release packaging). `release-files.mjs` lists every shipped file; add new runtime files there. `check-lockfile.mjs` refuses a `bun.lock` that an older Bun damaged, as Dependabot does. `check-version.mjs`, `check-release.mjs`, and `publish-release.mjs` guard releases and must fail when they cannot tell. `publish-lists.mjs` prepares and verifies the hosted lists; see `docs/filter-lists.md`.
+- `scripts/`: `validate.mjs` (manifest + rules parser) and `zip.mjs` (release packaging). `release-files.mjs` lists every shipped file; add new runtime files there. `check-lockfile.mjs` refuses a `bun.lock` that an older Bun damaged, as Dependabot does. `check-version.mjs`, `check-release.mjs`, and `publish-release.mjs` guard releases and must fail when they cannot tell. `publish-lists.mjs` prepares and verifies the hosted lists, `rollback-lists.mjs` prepares older ones; see `docs/filter-lists.md`.
 
 ## Commands you will run
 

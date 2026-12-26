@@ -1,0 +1,92 @@
+name: Roll Back Filter Lists
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Restore the last lists published on or before this day in UTC, like 2026-12-26
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: publish-filter-lists
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pause:
+    name: Pause daily publishing
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Deactivate the publishing workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          workflow="repos/${GITHUB_REPOSITORY}/actions/workflows/publish-lists.yml"
+          state="$(gh api "$workflow" --jq .state)"
+          if [ "$state" = active ]; then
+            gh api --method PUT "$workflow/disable"
+          fi
+
+  restore:
+    name: Restore older lists
+    needs: pause
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production-updates
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install dependencies
+        run: bun ci --ignore-scripts
+
+      - name: Find and check the older lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORE_DATE: ${{ inputs.date }}
+        run: bun run lists:rollback
+
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Check that Chromium accepts the lists
+        run: bun run lists:check
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bun run lists:deploy
+
+      - name: Verify live lists
+        run: bun run lists:verify
+
+      - name: Confirm that publishing is paused
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          workflow="repos/${GITHUB_REPOSITORY}/actions/workflows/publish-lists.yml"
+          state="$(gh api "$workflow" --jq .state)"
+          waiting="$(gh api "$workflow/runs?per_page=20" --jq '[.workflow_runs[] | select(.status != "completed")] | length')"
+          if [ "$state" != disabled_manually ] || [ "$waiting" != 0 ]; then
+            echo "::error::Publishing is $state with $waiting unfinished runs, so the restored lists may be replaced. Cancel those runs and run this workflow again."
+            exit 1
+          fi

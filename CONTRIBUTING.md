@@ -33,6 +33,7 @@ There is no build step. Load the repo folder as an unpacked extension in Chrome 
 | `bun run release:bump`   | bump release metadata (`patch`, `minor`, or `major`)                           |
 | `bun run release:check`  | fail unless this commit is on `main` and its versions agree                    |
 | `bun run lists:prepare`  | download and safety-check the built-in lists                                   |
+| `bun run lists:rollback` | prepare older published lists; used by the rollback workflow                   |
 | `bun run lists:check`    | check that Chromium accepts the prepared lists                                 |
 | `bun run zip`            | build `dist/mirage-<version>.zip`                                              |
 
