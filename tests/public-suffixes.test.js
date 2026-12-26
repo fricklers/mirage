@@ -10,6 +10,8 @@ test.each([
   ["id.au", true],
   ["kita.tokyo.jp", true],
   ["anything.ck", true],
+  ["sch.uk", true],
+  ["kawasaki.jp", true],
   ["www.ck", false],
   ["city.kawasaki.jp", false],
   ["ind.sh", false],

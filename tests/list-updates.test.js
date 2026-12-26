@@ -63,7 +63,7 @@ describe("assessListUpdate", () => {
     ]);
   });
 
-  test.each(["||github.com^", "||co.uk^", "||com.ar^", "||go.jp^"])(
+  test.each(["||github.com^", "||co.uk^", "||com.ar^", "||go.jp^", "||sch.uk^"])(
     "holds %s, packed or scoped",
     (target) => {
       expect(reasons(null, list(30, ...rest, target))).toEqual(["unsafe-domains"]);
