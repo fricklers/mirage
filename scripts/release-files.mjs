@@ -26,6 +26,7 @@ export const RELEASE_FILES = [
   "lib/procedural-filters.js",
   "lib/product-surfaces.js",
   "lib/protection.js",
+  "lib/public-suffixes.js",
   "lib/queue.js",
   "lib/rule-priorities.js",
   "lib/rule-updates.js",

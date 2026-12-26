@@ -95,7 +95,8 @@ in the Cloudflare dashboard. Do not add `routes` to `wrangler.jsonc`: the deploy
 `assessListUpdate()` in `lib/list-updates.js` judges the compiled list. It holds an update that:
 
 - blocks a critical domain or a public suffix, as a whole domain or through a scoped rule
-  (`isUnsafeBlockTarget()` decides for both);
+  (`isUnsafeBlockTarget()` decides for both), or every file of a common type, or limits a rule to a public suffix, or blocks everything on
+  a critical site;
 - has fewer domains, scoped rules, or hiding rules than the `minimum` in `lib/managed-lists.js`, which
   also judges a first copy;
 - exceeds the per-list limits;

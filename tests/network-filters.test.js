@@ -7,6 +7,7 @@ import {
 } from "../lib/dnr-limits.js";
 import { buildManagedFilterRules } from "../lib/filter-rules.js";
 import {
+  UNSAFE_TARGET,
   NETWORK_RULE_PRIORITY,
   compileNetworkFilter,
   isBroadException,
@@ -68,6 +69,17 @@ describe("compileNetworkFilter", () => {
     "||co.uk^$script",
     "||com.ar^$script",
     "||com.ar/*",
+    "||asn.au^$script",
+    "||w*.com.ar^",
+    "||kita.tokyo.jp^$script",
+    "/*.js",
+    ".json$xmlhttprequest",
+    "*$domain=com.ar",
+    "/*.js$domain=github.com",
+    "|https://$script,domain=shop.example|id.au",
+    "/banner/ads.js$domain=com.ar",
+    "*$domain=github.com",
+    "|https://$domain=www.google.com",
     ".com.ar/",
     "://*.com.ar^",
     "|https://github.com/$script",
@@ -81,6 +93,18 @@ describe("compileNetworkFilter", () => {
   ])("rejects %p", (filter) => {
     expect(compileNetworkFilter(filter)).toBeNull();
   });
+});
+
+test("a broad rule on named sites is kept, and held where it covers a suffix or a critical site", () => {
+  const skipped = (line) => {
+    const reasons = [];
+    compileNetworkFilter(line, (reason) => void reasons.push(reason));
+    return reasons;
+  };
+  expect(skipped("*$script,domain=shop.example|shop.com.ar")).toEqual([]);
+  expect(skipped("/banner/ads.js$domain=github.com")).toEqual([]);
+  expect(skipped("*$domain=com.ar")).toEqual([UNSAFE_TARGET]);
+  expect(skipped("*$domain=github.com")).toEqual([UNSAFE_TARGET]);
 });
 
 test("a scoped rule may name a critical domain when it covers only part of it", () => {
@@ -128,6 +152,7 @@ describe("isBroadException", () => {
     "@@||ads.example/*e*e*e*t",
     "@@||com.ar/banner/",
     "@@||ads.example^$domain=com.ar",
+    "@@||ads.example^$domain=asn.au",
     "@@||info^$script",
     "@@||co.uk/banner/",
     "@@|https://ads.example/banner/",
