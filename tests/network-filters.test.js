@@ -66,6 +66,10 @@ describe("compileNetworkFilter", () => {
     "*$script",
     "||github.com^$image",
     "||co.uk^$script",
+    "||com.ar^$script",
+    "||com.ar/*",
+    ".com.ar/",
+    "://*.com.ar^",
     "|https://github.com/$script",
     "://github.com^$script",
     "github.com$script",
@@ -137,6 +141,7 @@ describe("isBroadException", () => {
 
   test.each([
     "||ads.example^$script",
+    "@@||ind.sh/view.php",
     "@@||ads.example/player.js",
     "@@||ads.example^*/player.js",
     "@@||ads.example^$~third-party",

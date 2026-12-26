@@ -7,6 +7,7 @@ All notable changes to Mirage will be documented here. Format is based on [Keep 
 ## [2.1.2] - 2026-12-26
 
 - A filter-list update that suddenly unblocks a whole domain is held, and the previous copy stays in use.
+- So is one that blocks every site under a country suffix such as `com.ar`.
 
 ## [2.1.1] - 2026-12-25
 

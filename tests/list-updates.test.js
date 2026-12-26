@@ -63,10 +63,13 @@ describe("assessListUpdate", () => {
     ]);
   });
 
-  test.each(["||github.com^", "||co.uk^"])("holds %s, packed or scoped", (target) => {
-    expect(reasons(null, list(30, ...rest, target))).toEqual(["unsafe-domains"]);
-    expect(reasons(null, list(30, ...rest, `${target}$script`))).toEqual(["unsafe-rules"]);
-  });
+  test.each(["||github.com^", "||co.uk^", "||com.ar^", "||go.jp^"])(
+    "holds %s, packed or scoped",
+    (target) => {
+      expect(reasons(null, list(30, ...rest, target))).toEqual(["unsafe-domains"]);
+      expect(reasons(null, list(30, ...rest, `${target}$script`))).toEqual(["unsafe-rules"]);
+    },
+  );
 
   test("compares with the previous copy", () => {
     expect(reasons(list(200, ...rest), list(30, ...rest))).toEqual([
