@@ -149,7 +149,7 @@ describe("restoreLists", () => {
   };
 
   test("marks the old copies as accepted, so every extension takes them", async () => {
-    const old = domains(50).replace("\n", "\n! Accepted by Mirage: 2020-01-01\n");
+    const old = `! Accepted by Mirage: 2020-01-01\n${domains(50)}`;
     expect(await store(old)).toEqual([]);
     const text = await output("one");
     expect(text.match(/Accepted by Mirage: .*/g)).toEqual([`Accepted by Mirage: ${today}`]);
