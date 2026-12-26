@@ -72,6 +72,9 @@ gh workflow enable publish-lists.yml
 gh workflow run publish-lists.yml
 ```
 
+Start a new publish instead of re-running an old one: GitHub deletes the stored lists of a run that is run
+again. A rollback to that day then uses the lists of the day before.
+
 GitHub deactivates schedules in public repositories after 60 days without activity. The
 `keep-schedule` job reactivates the workflow on every run to prevent that.
 
@@ -97,8 +100,9 @@ in the Cloudflare dashboard. Do not add `routes` to `wrangler.jsonc`: the deploy
   also judges a first copy;
 - exceeds the per-list limits;
 - adds a broad exception, compared with the previous copy: one that unblocks a whole domain, or is not tied
-  to a domain at all (`isBroadException()`). An exception limited to named sites, to a path, or to a site's
-  own requests is not broad;
+  to a domain at all (`isBroadException()`). A wildcard in the host, a country suffix such as `com.ar`, or a
+  path without four letters or digits in a row also counts as broad. An exception limited to named sites, to
+  a longer path, or to a site's own requests does not;
 - shrinks or grows sharply, or removes most existing domains, compared with the previous copy.
 
 The publish job and the extension run the same check, so the extension does not rely on the server for
