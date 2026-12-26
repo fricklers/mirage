@@ -55,6 +55,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: bun run lists:deploy
 
+      - name: Keep a copy to roll back to
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: published-lists
+          path: .updates/public/*.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 90
+
       - name: Verify live lists
         run: bun run lists:verify
 

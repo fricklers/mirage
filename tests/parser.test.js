@@ -461,6 +461,7 @@ describe("filter-list update safety", () => {
   const unsafe = (domains) => assessFilterListUpdate([], domains).unsafeDomains;
 
   test("reports broad and critical domains as unsafe", () => {
+    expect(unsafe(["com.ar", "or.jp", "ind.sh", "ads.com.ar"])).toEqual(["com.ar", "or.jp"]);
     expect(unsafe(["co.uk", "tracker.example.com", "github.com"])).toEqual(["co.uk", "github.com"]);
   });
 

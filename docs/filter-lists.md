@@ -33,7 +33,8 @@ update](#accepting-a-held-update).
    every compiled rule.
 3. `bun run lists:deploy` uploads that folder to Cloudflare as static files (`wrangler.jsonc`).
    Only this step can read the Cloudflare credentials.
-4. `bun run lists:verify` waits until the live files match, byte for byte.
+4. The published files are kept for 90 days as the run's `published-lists` artifact, to roll back to.
+5. `bun run lists:verify` waits until the live files match, byte for byte.
 
 If one list cannot be downloaded or fails the safety check, its live copy is published again, the
 other lists still update, and the run ends red. If the live copy cannot be read or Chromium refuses a
@@ -50,6 +51,29 @@ comparison too while the date is today or at most 14 days back, in UTC. A date t
 future, or not in the calendar counts for nothing. `isAcceptanceCurrent()` in `lib/list-updates.js`
 decides for both. The lists are unsigned, so the line never switches off any other check. An upstream
 list that already contains it is held.
+
+### Rolling back
+
+To replace a bad list that is already live, run the **Roll Back Filter Lists** workflow
+(`rollback-lists.yml`) on `main` with a date. It:
+
+1. deactivates `publish-lists.yml`, so the next daily run cannot bring the bad list back;
+2. restores both lists as last published on or before that day, in UTC, from the stored artifacts;
+3. runs the checks that need no earlier copy, and marks the lists as accepted today, so every extension
+   takes them;
+4. deploys, verifies the live files, and fails if publishing is not paused.
+
+Extensions take the restored lists at their next daily check. If the run fails, publishing stays paused;
+fix the cause and run it again. Publishing stays paused until someone resumes it, once the upstream lists
+are good again:
+
+```bash
+gh workflow enable publish-lists.yml
+gh workflow run publish-lists.yml
+```
+
+Start a new publish instead of re-running an old one: GitHub deletes the stored lists of a run that is run
+again. A rollback to that day then uses the lists of the day before.
 
 GitHub deactivates schedules in public repositories after 60 days without activity. The
 `keep-schedule` job reactivates the workflow on every run to prevent that.
@@ -71,10 +95,15 @@ in the Cloudflare dashboard. Do not add `routes` to `wrangler.jsonc`: the deploy
 `assessListUpdate()` in `lib/list-updates.js` judges the compiled list. It holds an update that:
 
 - blocks a critical domain or a public suffix, as a whole domain or through a scoped rule
-  (`isUnsafeBlockTarget()` decides for both);
+  (`isUnsafeBlockTarget()` decides for both), or every file of a common type, or limits a rule to a public suffix, or blocks everything on
+  a critical site;
 - has fewer domains, scoped rules, or hiding rules than the `minimum` in `lib/managed-lists.js`, which
   also judges a first copy;
 - exceeds the per-list limits;
+- adds a broad exception, compared with the previous copy: one that unblocks a whole domain, or is not tied
+  to a domain at all (`isBroadException()`). A wildcard in the host, a country suffix such as `com.ar`, or a
+  path without four letters or digits in a row also counts as broad. An exception limited to named sites, to
+  a longer path, or to a site's own requests does not;
 - shrinks or grows sharply, or removes most existing domains, compared with the previous copy.
 
 The publish job and the extension run the same check, so the extension does not rely on the server for

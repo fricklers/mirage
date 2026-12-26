@@ -7,8 +7,10 @@ import {
 } from "../lib/dnr-limits.js";
 import { buildManagedFilterRules } from "../lib/filter-rules.js";
 import {
+  UNSAFE_TARGET,
   NETWORK_RULE_PRIORITY,
   compileNetworkFilter,
+  isBroadException,
   parseNetworkFilters,
 } from "../lib/network-filters.js";
 import { assessFilterListUpdate, parseAbpList } from "../lib/parser.js";
@@ -65,6 +67,23 @@ describe("compileNetworkFilter", () => {
     "*$script",
     "||github.com^$image",
     "||co.uk^$script",
+    "||com.ar^$script",
+    "||com.ar/*",
+    "||asn.au^$script",
+    "||w*.com.ar^",
+    "||kita.tokyo.jp^$script",
+    "||sch.uk^$script",
+    "*$domain=sch.uk",
+    "/*.js",
+    ".json$xmlhttprequest",
+    "*$domain=com.ar",
+    "/*.js$domain=github.com",
+    "|https://$script,domain=shop.example|id.au",
+    "/banner/ads.js$domain=com.ar",
+    "*$domain=github.com",
+    "|https://$domain=www.google.com",
+    ".com.ar/",
+    "://*.com.ar^",
     "|https://github.com/$script",
     "://github.com^$script",
     "github.com$script",
@@ -76,6 +95,18 @@ describe("compileNetworkFilter", () => {
   ])("rejects %p", (filter) => {
     expect(compileNetworkFilter(filter)).toBeNull();
   });
+});
+
+test("a broad rule on named sites is kept, and held where it covers a suffix or a critical site", () => {
+  const skipped = (line) => {
+    const reasons = [];
+    compileNetworkFilter(line, (reason) => void reasons.push(reason));
+    return reasons;
+  };
+  expect(skipped("*$script,domain=shop.example|shop.com.ar")).toEqual([]);
+  expect(skipped("/banner/ads.js$domain=github.com")).toEqual([]);
+  expect(skipped("*$domain=com.ar")).toEqual([UNSAFE_TARGET]);
+  expect(skipped("*$domain=github.com")).toEqual([UNSAFE_TARGET]);
 });
 
 test("a scoped rule may name a critical domain when it covers only part of it", () => {
@@ -105,6 +136,49 @@ describe("filters that are not a plain whole-domain block", () => {
     expect(blocked).toEqual([]);
     expect(rule.priority).toBe(NETWORK_RULE_PRIORITY[priority]);
     expect(rule.condition).toMatchObject(condition);
+  });
+});
+
+describe("isBroadException", () => {
+  test.each([
+    "@@||ads.example^",
+    "@@||ads.example^$third-party",
+    "@@||ads.example^$script",
+    "@@||ads.example",
+    "@@||ads.example/*",
+    "@@||ads.example^*/a",
+    "@@||ads.*/banner/",
+    "@@||ads.ex*ample.test^",
+    "@@||ads.example*banner",
+    "@@||ads.example:8443/",
+    "@@||ads.example/*e*e*e*t",
+    "@@||com.ar/banner/",
+    "@@||ads.example^$domain=com.ar",
+    "@@||ads.example^$domain=asn.au",
+    "@@||ads.example^$domain=sch.uk",
+    "@@||info^$script",
+    "@@||co.uk/banner/",
+    "@@|https://ads.example/banner/",
+    "@@://ads",
+    "@@/banner/ads.js",
+    "@@||ads.example^$domain=~shop.example",
+    "@@||ads.example^$domain=shop.example|co.uk",
+  ])("%s is broad", (line) => {
+    expect(isBroadException(line)).toBe(true);
+  });
+
+  test.each([
+    "||ads.example^$script",
+    "@@||ind.sh/view.php",
+    "@@||ads.example/player.js",
+    "@@||ads.example^*/player.js",
+    "@@||ads.example^$~third-party",
+    "@@||ads.*/events/$~third-party",
+    "@@||ads.example^$domain=shop.example",
+    "@@||shop.example^$generichide",
+    "! @@||ads.example^",
+  ])("%s is not", (line) => {
+    expect(isBroadException(line)).toBe(false);
   });
 });
 

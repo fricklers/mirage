@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { prepareLists, verifyLists } from "../scripts/publish-lists.mjs";
+import { prepareLists, restoreLists, verifyLists } from "../scripts/publish-lists.mjs";
 
 const lists = ["one", "two"].map((id) => ({
   id,
@@ -64,6 +64,14 @@ describe("prepareLists", () => {
     expect(problems).toHaveLength(1);
     expect(await output("one")).toBe(responses["https://mirror.test/one.txt"]);
     expect(await output("two")).toBe(responses["https://upstream.test/two.txt"]);
+  });
+
+  test("holds a new broad exception and names it", async () => {
+    responses["https://upstream.test/one.txt"] = `${domains(101)}@@||tracker.example^\n`;
+    const [problem] = await prepareLists({ lists, outDir });
+    expect(problem).toContain("broad-exceptions; new broad exceptions: @@||tracker.example^");
+    expect(await output("one")).toBe(responses["https://mirror.test/one.txt"]);
+    expect(await prepareLists({ lists, outDir, accept: "one" })).toEqual([]);
   });
 
   test("publishes a held list only when that list is accepted", async () => {
@@ -128,6 +136,31 @@ describe("prepareLists", () => {
   test("stops when the live copy cannot be read", async () => {
     responses["https://mirror.test/one.txt"] = 500;
     await expect(prepareLists({ lists, outDir })).rejects.toThrow("HTTP 500");
+  });
+});
+
+describe("restoreLists", () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const store = async (one, two = domains(50)) => {
+    const fromDir = join(outDir, "..", "stored");
+    await Bun.write(join(fromDir, "one.txt"), one);
+    await Bun.write(join(fromDir, "two.txt"), two);
+    return restoreLists({ lists, fromDir, outDir });
+  };
+
+  test("marks the old copies as accepted, so every extension takes them", async () => {
+    const old = `! Accepted by Mirage: 2020-01-01\n${domains(50)}`;
+    expect(await store(old)).toEqual([]);
+    const text = await output("one");
+    expect(text.match(/Accepted by Mirage: .*/g)).toEqual([`Accepted by Mirage: ${today}`]);
+    expect(text).toContain("||ad49.example^");
+    expect(await output("two")).toContain(`! Accepted by Mirage: ${today}\n`);
+  });
+
+  test("refuses unsafe, nearly empty, and missing copies", async () => {
+    await expect(store(`${domains(50)}||github.com^\n`)).rejects.toThrow("unsafe-domains");
+    await expect(store(domains(4))).rejects.toThrow("too-few-domains");
+    await expect(restoreLists({ lists, fromDir: outDir, outDir })).rejects.toThrow();
   });
 });
 

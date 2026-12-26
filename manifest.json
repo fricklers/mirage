@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mirage Ad Blocker",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Open-source MV3 ad blocker with tracker blocking, cookie-banner handling, anti-adblock compatibility, and no telemetry.",
   "minimum_chrome_version": "123",
   "homepage_url": "https://github.com/fricklers/mirage",

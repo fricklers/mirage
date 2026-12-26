@@ -337,5 +337,16 @@ describe("managed updates", () => {
     mirage.publish({ easylist: next });
     await syncUntil(async () => (await mirage.listStatus("easylist")) === "ok", "the update");
     expect(await mirage.loads("http://news.test/", "http://new-ads.test/a.js")).toBe(false);
+
+    for (const line of ["*$domain=com.ar", "@@||new-a*ds.test^"]) {
+      mirage.publish({ easylist: next });
+      await syncUntil(async () => (await mirage.listStatus("easylist")) === "ok", "the update");
+      mirage.publish({ easylist: { ...next, network: [...next.network, line] } });
+      await syncUntil(
+        async () => (await mirage.listStatus("easylist")) === "quarantined",
+        `${line} to be held`,
+      );
+    }
+    expect(await mirage.loads("http://news.test/", "http://new-ads.test/a.js")).toBe(false);
   });
 });

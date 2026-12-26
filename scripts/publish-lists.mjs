@@ -44,6 +44,23 @@ const describeSkipped = (skipped) =>
     .map(([reason, count]) => `${count} ${reason}`)
     .join(", ") || "nothing";
 
+const describeExceptions = (lines) =>
+  lines.length > 0
+    ? `; new broad exceptions: ${lines.slice(0, 20).join(" ")}${lines.length > 20 ? ` and ${lines.length - 20} more` : ""}`
+    : "";
+
+async function writeOutput(outDir, prepared) {
+  const publicDir = join(outDir, "public");
+  await rm(outDir, { recursive: true, force: true });
+  await Promise.all(
+    prepared.map(({ id, bytes }) => Bun.write(join(publicDir, `${id}.txt`), bytes)),
+  );
+  await Bun.write(join(publicDir, "_headers"), HEADERS);
+  const problems = prepared.flatMap((list) => list.problems);
+  await Bun.write(join(outDir, "problems.json"), JSON.stringify(problems));
+  return problems;
+}
+
 async function prepareList(list, accept) {
   const live = await fetchBytes(list.url, { allowMissing: true });
   try {
@@ -52,22 +69,27 @@ async function prepareList(list, accept) {
     const next = parseFilterList(text);
     if (next.acceptedOn) throw new Error("the upstream list claims to be accepted by Mirage");
     const current = live && accept !== list.id ? parseFilterList(decode(live)) : null;
-    const { ok, reasons, addedCount, removedCount } = assessListUpdate(
+    const { ok, reasons, broadExceptions, addedCount, removedCount } = assessListUpdate(
       current,
       next,
       list.minimum,
       Date.now(),
     );
-    if (!ok) throw new Error(`update held: ${reasons.join(", ")}`);
+    if (!ok)
+      throw new Error(`update held: ${reasons.join(", ")}${describeExceptions(broadExceptions)}`);
     console.log(
       `✓ ${list.id}: ${next.domainCount} domains (+${addedCount} / -${removedCount}), ${next.network.length} scoped rules, ${next.cosmetic.length} hiding rules; skipped ${describeSkipped(next.skipped)}`,
     );
     const acceptedOn = acceptanceDate(list, accept, current);
-    return { bytes: acceptedOn ? markAccepted(text, acceptedOn) : upstream, problems: [] };
+    return {
+      id: list.id,
+      bytes: acceptedOn ? markAccepted(text, acceptedOn) : upstream,
+      problems: [],
+    };
   } catch (err) {
     if (!live) throw new Error(`${list.id}: ${err.message}; no live copy to keep`, { cause: err });
     console.warn(`⚠ ${list.id}: ${err.message}; keeping the live copy`);
-    return { bytes: live, problems: [`${list.id}: ${err.message}`] };
+    return { id: list.id, bytes: live, problems: [`${list.id}: ${err.message}`] };
   }
 }
 
@@ -75,16 +97,20 @@ export async function prepareLists({ lists, outDir, accept = "" }) {
   if (!["", "none", ...lists.map(({ id }) => id)].includes(accept)) {
     throw new Error(`cannot accept the unknown list ${accept}`);
   }
-  const publicDir = join(outDir, "public");
-  const prepared = await Promise.all(lists.map((list) => prepareList(list, accept)));
-  await rm(outDir, { recursive: true, force: true });
-  await Promise.all(
-    prepared.map(({ bytes }, i) => Bun.write(join(publicDir, `${lists[i].id}.txt`), bytes)),
+  return writeOutput(outDir, await Promise.all(lists.map((list) => prepareList(list, accept))));
+}
+
+export async function restoreLists({ lists, fromDir, outDir }) {
+  const today = utcDate(Date.now());
+  const restored = await Promise.all(
+    lists.map(async ({ id, minimum }) => {
+      const text = await Bun.file(join(fromDir, `${id}.txt`)).text();
+      const { ok, reasons } = assessListUpdate(null, parseFilterList(text), minimum, Date.now());
+      if (!ok) throw new Error(`${id}: the old copy is not usable: ${reasons.join(", ")}`);
+      return { id, bytes: markAccepted(text, today), problems: [] };
+    }),
   );
-  await Bun.write(join(publicDir, "_headers"), HEADERS);
-  const problems = prepared.flatMap((list) => list.problems);
-  await Bun.write(join(outDir, "problems.json"), JSON.stringify(problems));
-  return problems;
+  return writeOutput(outDir, restored);
 }
 
 export async function verifyLists({ lists, outDir, attempts = 24, delayMs = 5000 }) {

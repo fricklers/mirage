@@ -63,16 +63,45 @@ describe("assessListUpdate", () => {
     ]);
   });
 
-  test.each(["||github.com^", "||co.uk^"])("holds %s, packed or scoped", (target) => {
-    expect(reasons(null, list(30, ...rest, target))).toEqual(["unsafe-domains"]);
-    expect(reasons(null, list(30, ...rest, `${target}$script`))).toEqual(["unsafe-rules"]);
-  });
+  test.each(["||github.com^", "||co.uk^", "||com.ar^", "||go.jp^", "||sch.uk^"])(
+    "holds %s, packed or scoped",
+    (target) => {
+      expect(reasons(null, list(30, ...rest, target))).toEqual(["unsafe-domains"]);
+      expect(reasons(null, list(30, ...rest, `${target}$script`))).toEqual(["unsafe-rules"]);
+    },
+  );
 
   test("compares with the previous copy", () => {
     expect(reasons(list(200, ...rest), list(30, ...rest))).toEqual([
       "large-shrink",
       "large-removal",
     ]);
+  });
+});
+
+describe("a new broad exception", () => {
+  const minimum = { domains: 1, network: 0, cosmetic: 0 };
+  const known = "@@||known.example^$script";
+  const assess = (...lines) => assessListUpdate(parse(known), parse(known, ...lines), minimum, 0);
+
+  test.each(["@@||ads.example^", "@@||ads.example^$third-party", "@@0.0.0.0 ads.example"])(
+    "%s is held and named",
+    (line) => {
+      const { ok, reasons, broadExceptions } = assess(line);
+      expect({ ok, reasons }).toEqual({ ok: false, reasons: ["broad-exceptions"] });
+      expect(broadExceptions).toContain("@@||ads.example^");
+    },
+  );
+
+  test("known and narrow ones are not held", () => {
+    expect(assess("@@||ads.example/player.js", "@@||ads.example^$domain=a.example").ok).toBe(true);
+  });
+
+  test("a first copy and an accepted update may contain them", () => {
+    const next = parse("! Accepted by Mirage: 2026-12-23", "@@||ads.example^");
+    const now = Date.parse("2026-12-23T00:00:01Z");
+    expect(assessListUpdate(null, parse("@@||ads.example^"), minimum, now).ok).toBe(true);
+    expect(assessListUpdate(parse(), next, minimum, now).ok).toBe(true);
   });
 });
 

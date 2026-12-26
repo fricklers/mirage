@@ -12,6 +12,14 @@ of the same lists under the same terms.
 - Attribution: The Figtree Project Authors
 - License: SIL Open Font License 1.1, included as `fonts/OFL.txt`
 
+## Public Suffix List
+
+- Source: https://publicsuffix.org/list/public_suffix_list.dat
+- Attribution: Mozilla Foundation and the Public Suffix List contributors
+- License: Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/
+- Mirage changes: `lib/public-suffixes.js` holds only the ICANN rules with a dot, in ASCII form, and stays
+  under the same license
+
 ## EasyList
 
 - Source: https://easylist.to/easylist/easylist.txt
